@@ -297,6 +297,8 @@ func (p *productCatalog) SearchProducts(ctx context.Context, req *pb.SearchProdu
 	return &pb.SearchProductsResponse{Results: result}, nil
 }
 
+// checkProductFailure checks if the product ID is "OLJCESPC7Z" and if the feature flag "productCatalogFailure" is enabled.
+// If both conditions are met, it returns true to simulate a failure; otherwise, it returns false.
 func (p *productCatalog) checkProductFailure(ctx context.Context, id string) bool {
 	if id != "OLJCESPC7Z" {
 		return false
@@ -309,14 +311,10 @@ func (p *productCatalog) checkProductFailure(ctx context.Context, id string) boo
 	return failureEnabled
 }
 
+// createClient creates a gRPC client connection to the given service address with OpenTelemetry instrumentation.
 func createClient(ctx context.Context, svcAddr string) (*grpc.ClientConn, error) {
 	return grpc.DialContext(ctx, svcAddr,
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
 		grpc.WithStatsHandler(otelgrpc.NewClientHandler()),
 	)
 }
-
-
-
-
-
